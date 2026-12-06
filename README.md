@@ -232,5 +232,6 @@ The options most files need: `--machine ID`, `--bed X,Y[,Z]`, `--firmware marlin
 
 - Questions and results from real printers: [Discussions](https://github.com/raydeoliveira/gcodeguard/discussions). Wrong findings and bugs: [Issues](https://github.com/raydeoliveira/gcodeguard/issues). Vulnerabilities: see [SECURITY.md](SECURITY.md).
 - gcodeguard is free to use, including commercially and in CI or agent sandboxes. The source code is not published.
+- Other hardware tools by the same author, each a command-line tool with an MCP server: [raymonddeoliveira.com/software](https://www.raymonddeoliveira.com/software).
 
 Documentation, examples, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries and private source code remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
