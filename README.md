@@ -1,6 +1,6 @@
 # gcodeguard
 
-> **Install:** `brew install raydeoliveira/tap/gcodeguard` · **Downloads:** [macOS, Linux, Windows](https://github.com/raydeoliveira/gcodeguard/releases/latest) · **MCP Registry:** [io.github.raydeoliveira/gcodeguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fgcodeguard/versions/latest) · **Skill:** `npx skills add raydeoliveira/gcodeguard` · Free: no account, no licence key, no network access
+> **Install:** `brew install raydeoliveira/tap/gcodeguard` · **Downloads:** [macOS, Linux, Windows](https://github.com/raydeoliveira/gcodeguard/releases/latest) · **MCP Registry:** [io.github.raydeoliveira/gcodeguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fgcodeguard/versions/latest) · **Inspect the MCP tools:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/gcodeguard) · **Skill:** `npx skills add raydeoliveira/gcodeguard` · Free: no account, no licence key, no network access
 
 gcodeguard checks a sliced G-code file before it reaches a 3D printer. It replays the file in a simulator that knows how Marlin, Prusa, Klipper, RepRapFirmware, Bambu and UltiMaker firmware differ, and reports with line numbers what would go wrong: moves outside the machine, a nozzle driven below the bed, cold extrusion, commands that rewrite the printer's stored settings, extrusion that depends on the firmware, and files cut short in transfer.
 
