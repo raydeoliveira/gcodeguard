@@ -1,0 +1,38 @@
+{
+  "claude_desktop": {
+    "mcpServers": {
+      "gcodeguard": {
+        "command": "gcodeguard",
+        "args": [
+          "mcp"
+        ]
+      }
+    }
+  },
+  "claude_code": {
+    "command": "claude mcp add gcodeguard -- gcodeguard mcp"
+  },
+  "codex": {
+    "toml_snippet": "[mcp_servers.gcodeguard]\ncommand = \"gcodeguard\"\nargs = [\"mcp\"]"
+  },
+  "cursor": {
+    "mcpServers": {
+      "gcodeguard": {
+        "command": "gcodeguard",
+        "args": [
+          "mcp"
+        ]
+      }
+    }
+  },
+  "gemini_cli": {
+    "mcpServers": {
+      "gcodeguard": {
+        "command": "gcodeguard",
+        "args": [
+          "mcp"
+        ]
+      }
+    }
+  }
+}

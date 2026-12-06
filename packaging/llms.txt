@@ -1,0 +1,19 @@
+# gcodeguard
+
+> Preflight checker for 3D-printer G-code: a zero-dependency C17 CLI and stdio MCP server that replays a sliced file in a firmware-aware simulator and reports, with line numbers, what would go wrong before the print starts. It reads a file or stdin and never connects to a printer.
+
+## Capabilities
+- **Check** (`gcodeguard check FILE`): 51 rules. Machine envelope (`MOVE_OUTSIDE_TRAVEL`, `Z_BELOW_BED`, `EXTRUSION_OUTSIDE_BED`, `MOVE_BEFORE_HOMING`), heat (`COLD_EXTRUSION`, `NOZZLE_TEMP_OVER_LIMIT`, `HEATERS_LEFT_ON`), commands that change the printer (`EEPROM_WRITE`, `CALIBRATION_CHANGED`, `FIRMWARE_UPDATE`, `SD_FILE_OP`, `HOST_COMMAND`, `NETWORK_CONFIG`), firmware differences (`E_MODE_FIRMWARE_DEPENDENT`, `FOREIGN_FIRMWARE_COMMAND`, `ARC_SUPPORT_REQUIRED`) and file integrity (`FILE_TRUNCATED`, `CHECKSUM_MISMATCH`, `UNEXPANDED_PLACEHOLDER`, `MACHINE_MISMATCH`, `FILAMENT_TOTAL_MISMATCH`).
+- **Statistics** (`gcodeguard stats FILE`): layers, extents, filament per tool, time estimate, top speeds, peak volumetric flow, temperatures.
+- **Machines and firmware**: 43 built-in printer profiles (`gcodeguard machines`), custom `--bed X,Y,Z` or `--bed-round D,Z`; firmware models for Marlin 1, Marlin 2, Prusa, Klipper, RepRapFirmware, Bambu and UltiMaker; printer, bed and firmware are read from PrusaSlicer, SuperSlicer, OrcaSlicer, Bambu Studio, Cura, Simplify3D, ideaMaker, KISSlicer, Kiri:Moto and Slic3r comments when present.
+- **AI-agent contract**: `--json` envelope (`schema_version: 1`), `--describe` manifest, exit codes `0` pass, `1` check failed, `2` usage or input not found, `4` permission denied; stdio MCP server `gcodeguard mcp` with four read-only tools (`gcode_check`, `gcode_stats`, `list_machines`, `list_rules`); `gcode_check` accepts a `path` or inline `gcode` text.
+
+## Limits
+- A pass means no rule fired; it is not a safety guarantee. Macro bodies, live temperatures and the printer's real travel limits are not visible in a file.
+- Machine profiles come from published specifications and have not been confirmed on physical printers. CNC, laser and plotter programs get syntax, unit, feed and travel checks only.
+
+## Install
+- Homebrew (macOS, Linux): `brew install raydeoliveira/tap/gcodeguard`
+- Release archives: macOS arm64 and x86_64, static Linux x86_64, arm64 and armv7, Windows x86_64, and a `.mcpb` bundle for Claude Desktop: https://github.com/raydeoliveira/gcodeguard/releases
+- Agent Skill: `SKILL.md` (`npx skills add raydeoliveira/gcodeguard`) | MCP manifest: `server.json` (`io.github.raydeoliveira/gcodeguard`)
+- Free for personal and commercial use; no account, licence key or network access. The source code is not published.

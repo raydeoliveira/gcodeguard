@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.raydeoliveira/gcodeguard",
+  "title": "gcodeguard",
+  "description": "3D-printer G-code preflight & MCP server: crashes, cold extrusion, EEPROM writes, firmware traps.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/raydeoliveira/gcodeguard",
+  "repository": {
+    "url": "https://github.com/raydeoliveira/gcodeguard",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "ab11bf93db4f368e8f2f20eb86b1eba59e986f7058717dbeb7a02effcbd4310e",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
