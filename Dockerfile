@@ -3,9 +3,9 @@
 # Core Invariant: The image holds one static binary and nothing else; it runs as an unprivileged user and needs no network.
 FROM alpine:3.22 AS fetch
 
-ARG GCODEGUARD_VERSION=0.1.0
-ARG SHA256_LINUX_X86_64=93df915b74882bc93e1e63484f071685d58209b144db4b6e8cd0150496f0bc30
-ARG SHA256_LINUX_ARM64=37c1d9a61601072651dedbdd588c1f20712b6808fe3163e2fe69567295631986
+ARG GCODEGUARD_VERSION=0.1.1
+ARG SHA256_LINUX_X86_64=bc83c4b2f5b1a0cfdc103567fbe9cf95a175b2fbbb2de38cd456254fffd215ca
+ARG SHA256_LINUX_ARM64=6df8bc8c5d26143c0c97a684a7ce2c7221026722b09772dd8f1b0f9cac1c9a9b
 
 RUN set -eu; \
     case "$(uname -m)" in \

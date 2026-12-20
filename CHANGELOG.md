@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-19)
+
+- The simulator recognises Creality K2, K2 Pro and Ender-3 V3 Plus in slicer comments and accepts
+  `--machine k2`, `--machine k2-pro` and `--machine ender3-v3-plus`. All three use estimated travel.
+- The [first example](README.md#try-it) now explains the expected printer mismatch in Simplified Chinese,
+  Spanish, Brazilian Portuguese, French and Arabic.
+
 ## 0.1.0 (2026-12-06)
 
 First release.

@@ -4,11 +4,40 @@
 
 > **Install:** `brew install raydeoliveira/tap/gcodeguard` · **Downloads:** [macOS, Linux, Windows](https://github.com/raydeoliveira/gcodeguard/releases/latest) · **MCP Registry:** [io.github.raydeoliveira/gcodeguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fgcodeguard/versions/latest) · **Inspect the MCP tools:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/gcodeguard) · **Skill:** `npx skills add raydeoliveira/gcodeguard` · Free: no account, no licence key, no network access
 
-gcodeguard checks a sliced G-code file before it reaches a 3D printer. It replays the file in a simulator that knows how Marlin, Prusa, Klipper, RepRapFirmware, Bambu and UltiMaker firmware differ, and reports with line numbers what would go wrong: moves outside the machine, a nozzle driven below the bed, cold extrusion, commands that rewrite the printer's stored settings, extrusion that depends on the firmware, and files cut short in transfer.
+gcodeguard runs a G-code preflight check on your computer before you send a file to a 3D printer. It replays the file in a simulator that knows how Marlin, Prusa, Klipper, RepRapFirmware, Bambu and UltiMaker firmware differ, and reports with line numbers what would go wrong: moves outside the machine, a nozzle driven below the bed, cold extrusion, commands that rewrite the printer's stored settings, extrusion that depends on the firmware, and files cut short in transfer.
 
 It is one binary under 0.5 MB with no dependencies, for macOS, Linux (including Raspberry Pi) and Windows, and it is also a stdio MCP server. It reads a file or stdin and prints a report. It never connects to a printer and never changes the file. A 17.1 MB, 584,421-line print was checked in 0.24 s using 2.1 MB of memory (Apple M4 Max, macOS 27.3).
 
 ## Try it
+
+<details>
+<summary>简体中文 · Español · Português (Brasil) · Français · العربية</summary>
+
+**简体中文**　解压[下载的压缩包](https://github.com/raydeoliveira/gcodeguard/releases/latest)，在解压目录中运行下面的命令。示例文件按 MK4S 切片，部分移动超出了 Ender-3 的行程。退出码 1 表示检查发现了问题。程序只读取文件，不会连接打印机。
+
+**Español** · Descomprime la [descarga](https://github.com/raydeoliveira/gcodeguard/releases/latest) y ejecuta el comando en esa carpeta. El ejemplo se preparó para una MK4S y supera el recorrido de una Ender-3. El código de salida 1 indica que se detectó el problema. El programa solo lee el archivo y no se conecta a la impresora.
+
+**Português (Brasil)** · Extraia o [arquivo baixado](https://github.com/raydeoliveira/gcodeguard/releases/latest) e execute o comando nessa pasta. O exemplo foi fatiado para uma MK4S e ultrapassa o curso da Ender-3. O código de saída 1 indica que o programa detectou o problema. Ele apenas lê o arquivo, sem se conectar à impressora.
+
+**Français** · Décompressez [l’archive](https://github.com/raydeoliveira/gcodeguard/releases/latest) et lancez la commande dans le dossier extrait. Le fichier préparé pour une MK4S dépasse la course d’une Ender-3. Le code de sortie 1 indique que le contrôle a détecté le problème. Le programme lit le fichier sans se connecter à l’imprimante.
+
+**العربية** · فك ضغط [الملف](https://github.com/raydeoliveira/gcodeguard/releases/latest) وشغّل الأمر من المجلد الناتج. أُعدّ المثال لطابعة MK4S ويتجاوز حدود حركة طابعة Ender-3. يشير رمز الخروج 1 إلى اكتشاف المشكلة. يقرأ البرنامج الملف دون الاتصال بالطابعة.
+
+macOS · Linux
+
+```sh
+./gcodeguard check examples/wrong-printer.gcode --machine ender3
+```
+
+Windows PowerShell
+
+```powershell
+.\gcodeguard.exe check examples\wrong-printer.gcode --machine ender3
+```
+
+`MOVE_OUTSIDE_TRAVEL` · `MACHINE_MISMATCH`
+
+</details>
 
 Three small example files ship with every install. This one was sliced for an Original Prusa MK4S; check it against an Ender-3:
 
@@ -73,13 +102,17 @@ Not using Homebrew? The examples are in the `examples/` folder of each release a
 
 It also prints statistics (`gcodeguard stats` prints only these): layers, extents, filament per tool, a time estimate, top speeds, peak volumetric flow and temperatures.
 
-What it reads from the file so you do not have to say it: printer model, bed size, firmware flavour, filament and declared totals from PrusaSlicer, SuperSlicer, OrcaSlicer, Bambu Studio, Cura, Simplify3D, ideaMaker, KISSlicer, Kiri:Moto and Slic3r comments. 43 machine profiles are built in (`gcodeguard machines`); any other printer is `--bed X,Y,Z` or `--bed-round D,Z`.
+What it reads from the file so you do not have to say it: printer model, bed size, firmware flavour, filament and declared totals from PrusaSlicer, SuperSlicer, OrcaSlicer, Bambu Studio, Cura, Simplify3D, ideaMaker, KISSlicer, Kiri:Moto and Slic3r comments. 46 machine profiles are built in (`gcodeguard machines`); any other printer is `--bed X,Y,Z` or `--bed-round D,Z`.
+
+**Creality profiles added in 0.1.1.** A move to X295 fits a K2 Pro but exceeds the K2’s estimated travel. Use `--machine k2`, `--machine k2-pro` or `--machine ender3-v3-plus` to check a file against the printer you plan to use. Run `gcodeguard machines` to see which profiles your version includes.
+
+Build volumes and temperature limits come from Creality’s [K2 comparison](https://store.creality.com/blogs/buying-guides/creality-k2-plus-vs-k2-pro-vs-k2) and [Ender-3 V3 Plus specifications](https://www.creality.com/ae/support/creality-ender-3-v3-plus). The simulator assumes Klipper motion semantics for these profiles and estimates travel from the build volume.
 
 **Limits you should know before relying on it:**
 
 - A pass means no rule fired. It is not a guarantee that the print is safe or will succeed. Keep the printer's own protections on.
 - It sees only the file. Macro bodies (`START_PRINT`, `PRINT_START`, Klipper `gcode_macro`), the live nozzle temperature and the printer's real travel limits are outside its view; a file that calls an unknown macro gets an `OPAQUE_MACRO` note and the checks that depended on it are relaxed.
-- Machine profiles come from published specifications. Two (`prusa-mk3s`, `ender3`) use the stock firmware's exact travel limits; the other 41 use the build volume plus an allowance and say `est.` in `gcodeguard machines`. No profile has been confirmed by a print on the physical machine.
+- Machine profiles come from published specifications. Two (`prusa-mk3s`, `ender3`) use the stock firmware's exact travel limits; the other 44 use the build volume plus an allowance and say `est.` in `gcodeguard machines`. No profile has been confirmed by a print on the physical machine.
 - The rules were developed against the documented behaviour of each firmware and against hand-written fixtures modelled on each slicer's start G-code and headers. They have not yet been run over a large corpus of real print files, so false positives are possible. Reporting one takes a minute: use the "False positive or missed problem" issue form.
 - CNC, laser and plotter programs get syntax, units, feed and travel checks only (`--dialect cnc`). Resin printer files are not G-code and are not supported.
 - Bambu Lab vendor commands are parsed and followed for motion, but not judged.
@@ -89,12 +122,12 @@ What it reads from the file so you do not have to say it: printer model, bed siz
 
 | Platform | Archive | Notes |
 |---|---|---|
-| macOS 11 or later, Apple Silicon | `gcodeguard-0.1.0-macos-arm64.tar.gz` | links only `libSystem` |
-| macOS 11 or later, Intel | `gcodeguard-0.1.0-macos-x86_64.tar.gz` | |
-| Linux x86_64 | `gcodeguard-0.1.0-linux-x86_64.tar.gz` | static (musl): no glibc version to match |
-| Linux arm64 (Raspberry Pi OS 64-bit) | `gcodeguard-0.1.0-linux-arm64.tar.gz` | static |
-| Linux armv7 (Raspberry Pi OS 32-bit) | `gcodeguard-0.1.0-linux-armv7.tar.gz` | static |
-| Windows 10 or later, x86_64 | `gcodeguard-0.1.0-windows-x86_64.zip` | |
+| macOS 11 or later, Apple Silicon | `gcodeguard-0.1.1-macos-arm64.tar.gz` | links only `libSystem` |
+| macOS 11 or later, Intel | `gcodeguard-0.1.1-macos-x86_64.tar.gz` | |
+| Linux x86_64 | `gcodeguard-0.1.1-linux-x86_64.tar.gz` | static (musl): no glibc version to match |
+| Linux arm64 (Raspberry Pi OS 64-bit) | `gcodeguard-0.1.1-linux-arm64.tar.gz` | static |
+| Linux armv7 (Raspberry Pi OS 32-bit) | `gcodeguard-0.1.1-linux-armv7.tar.gz` | static |
+| Windows 10 or later, x86_64 | `gcodeguard-0.1.1-windows-x86_64.zip` | |
 
 Homebrew (macOS and Linux):
 
@@ -105,22 +138,22 @@ brew install raydeoliveira/tap/gcodeguard
 Linux or Raspberry Pi without Homebrew (replace `arm64` with `x86_64` or `armv7`):
 
 ```bash
-curl -fLO https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-linux-arm64.tar.gz
-curl -fLO https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-linux-arm64.tar.gz
+curl -fLO https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf gcodeguard-0.1.0-linux-arm64.tar.gz
-sudo install -m 0755 gcodeguard-0.1.0-linux-arm64/gcodeguard /usr/local/bin/gcodeguard
+tar -xzf gcodeguard-0.1.1-linux-arm64.tar.gz
+sudo install -m 0755 gcodeguard-0.1.1-linux-arm64/gcodeguard /usr/local/bin/gcodeguard
 ```
 
-macOS without Homebrew: the same steps with `gcodeguard-0.1.0-macos-arm64.tar.gz` (or `macos-x86_64`) and `shasum -a 256 --ignore-missing -c SHA256SUMS.txt`. The binaries are ad-hoc signed, not notarized: a copy downloaded with a browser is quarantined by macOS until you run `xattr -d com.apple.quarantine gcodeguard`; `curl` and Homebrew do not set the quarantine flag.
+macOS without Homebrew: the same steps with `gcodeguard-0.1.1-macos-arm64.tar.gz` (or `macos-x86_64`) and `shasum -a 256 --ignore-missing -c SHA256SUMS.txt`. The binaries are ad-hoc signed, not notarized: a copy downloaded with a browser is quarantined by macOS until you run `xattr -d com.apple.quarantine gcodeguard`; `curl` and Homebrew do not set the quarantine flag.
 
 Windows (PowerShell):
 
 ```powershell
-Invoke-WebRequest https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-windows-x86_64.zip -OutFile gcodeguard.zip
+Invoke-WebRequest https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-windows-x86_64.zip -OutFile gcodeguard.zip
 Expand-Archive gcodeguard.zip -DestinationPath .
 (Get-FileHash gcodeguard.zip -Algorithm SHA256).Hash   # compare with SHA256SUMS.txt on the release page
-.\gcodeguard-0.1.0-windows-x86_64\gcodeguard.exe --version
+.\gcodeguard-0.1.1-windows-x86_64\gcodeguard.exe --version
 ```
 
 Uninstall: `brew uninstall gcodeguard`, or delete the binary. gcodeguard writes no configuration, cache or state files.
@@ -182,7 +215,7 @@ The envelope above is abridged: `data` also carries `file` (with its SHA-256), `
 
 `gcodeguard mcp` is a stdio MCP server (JSON-RPC 2.0, one message per line, protocol versions `2024-11-05` to `2025-11-25`). It has four read-only tools: `gcode_check`, `gcode_stats`, `list_machines` and `list_rules`. `gcode_check` takes either `path` (a file on the machine) or `gcode` (the text itself), so an agent can check G-code it has just written before sending it anywhere.
 
-Claude Desktop on macOS or Windows: download `gcodeguard-0.1.0.mcpb` from the [release page](https://github.com/raydeoliveira/gcodeguard/releases/tag/v0.1.0) and open it. The bundle carries a universal macOS binary and a Windows x86_64 binary.
+Claude Desktop on macOS or Windows: download `gcodeguard-0.1.1.mcpb` from the [release page](https://github.com/raydeoliveira/gcodeguard/releases/tag/v0.1.1) and open it. The bundle carries a universal macOS binary and a Windows x86_64 binary.
 
 Any other client, with gcodeguard on the `PATH`:
 

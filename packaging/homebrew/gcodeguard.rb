@@ -1,28 +1,28 @@
 class Gcodeguard < Formula
   desc "Preflight check for 3D-printer G-code files, with an MCP server"
   homepage "https://github.com/raydeoliveira/gcodeguard"
-  version "0.1.0"
+  version "0.1.1"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-macos-arm64.tar.gz"
-      sha256 "c25df065df52a95ac791ea9053d0c72616c10c97760dc8ab05693a8a8a392484"
+      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-macos-arm64.tar.gz"
+      sha256 "ae9d84945a52af3e69b0e8afcfc8c5fbd52eed0f99889e90463512cfe129fb21"
     end
     on_intel do
-      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-macos-x86_64.tar.gz"
-      sha256 "a7e8c46934f106df1a3be9a5974ffc8475f28ee418c9cb0e711395bb18c22053"
+      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-macos-x86_64.tar.gz"
+      sha256 "a0e152100ef4175050f561c4234c597643d89c8843e367cc2983108e29a2fbdc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-linux-arm64.tar.gz"
-      sha256 "37c1d9a61601072651dedbdd588c1f20712b6808fe3163e2fe69567295631986"
+      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-linux-arm64.tar.gz"
+      sha256 "6df8bc8c5d26143c0c97a684a7ce2c7221026722b09772dd8f1b0f9cac1c9a9b"
     end
     on_intel do
-      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0-linux-x86_64.tar.gz"
-      sha256 "93df915b74882bc93e1e63484f071685d58209b144db4b6e8cd0150496f0bc30"
+      url "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1-linux-x86_64.tar.gz"
+      sha256 "bc83c4b2f5b1a0cfdc103567fbe9cf95a175b2fbbb2de38cd456254fffd215ca"
     end
   end
 
@@ -33,7 +33,7 @@ class Gcodeguard < Formula
   end
 
   test do
-    assert_match "gcodeguard 0.1.0", shell_output("#{bin}/gcodeguard --version")
+    assert_match "gcodeguard 0.1.1", shell_output("#{bin}/gcodeguard --version")
     assert_match "\"rule_count\":51", shell_output("#{bin}/gcodeguard --describe")
     example = pkgshare/"examples/wrong-printer.gcode"
     assert_match "\"verdict\":\"warn\"", shell_output("#{bin}/gcodeguard check #{example} --json")

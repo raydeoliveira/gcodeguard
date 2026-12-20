@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/gcodeguard",
   "title": "gcodeguard",
   "description": "3D-printer G-code preflight & MCP server: crashes, cold extrusion, EEPROM writes, firmware traps.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/raydeoliveira/gcodeguard",
   "repository": {
     "url": "https://github.com/raydeoliveira/gcodeguard",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.0/gcodeguard-0.1.0.mcpb",
-      "version": "0.1.0",
-      "fileSha256": "ab11bf93db4f368e8f2f20eb86b1eba59e986f7058717dbeb7a02effcbd4310e",
+      "identifier": "https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/gcodeguard-0.1.1.mcpb",
+      "version": "0.1.1",
+      "fileSha256": "e2e1ec6b9b1f355fa11ae461fee154faf37ba1ebe13874fec69ad1567533fcc3",
       "transport": {
         "type": "stdio"
       }

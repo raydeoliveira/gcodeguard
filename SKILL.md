@@ -4,7 +4,7 @@ description: >-
   Preflight-checks 3D-printer G-code files before they reach a printer: moves outside the machine's travel,
   cold extrusion, heaters left on, EEPROM/calibration/firmware/network commands, firmware-dependent extruder
   modes (Marlin 2 vs Marlin 1/Prusa/Klipper vs RepRapFirmware), truncated or binary files, plus layer, filament,
-  time and flow statistics. 43 built-in printer profiles. Read-only CLI with --json and --describe, and a stdio
+  time and flow statistics. 46 built-in printer profiles. Read-only CLI with --json and --describe, and a stdio
   MCP server (gcodeguard mcp) with gcode_check, gcode_stats, list_machines and list_rules.
 ---
 
@@ -27,7 +27,7 @@ no dependencies and needs no configuration, licence key or network access.
 ```bash
 gcodeguard --describe          # commands, flags, error codes, exit codes, MCP tools (JSON)
 gcodeguard rules --json        # 51 rules: id, default severity, message, fix hint
-gcodeguard machines --json     # 43 profiles: id, firmware, bed, travel limits, temperature limits
+gcodeguard machines --json     # 46 profiles: id, firmware, bed, travel limits, temperature limits
 ```
 
 ## Check a file before printing
