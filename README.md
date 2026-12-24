@@ -98,7 +98,9 @@ GCodeGuard for Mac checks up to 64 G-code files against the printers you select.
 
 If a file sets `M83` before `G90`, Marlin 2 goes back to absolute extrusion and can feed too little plastic. The app marks such files for review. Version 0.1.1 of the command-line tool prints the same finding as a note and lets the file pass. A pass can't guarantee a safe print, so keep the printer's own protections on.
 
-macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `f855568464a97db5eb55bf857f7e456f530bee55706f989a9efa4513c20f228b`.
+Homebrew users can run `brew install --cask raydeoliveira/tap/gcodeguard-app` instead.
+
+macOS blocks the first launch because the app is not notarized by Apple. If you downloaded the ZIP, check it before you extract it. The result should be `f855568464a97db5eb55bf857f7e456f530bee55706f989a9efa4513c20f228b`.
 
 ```sh
 shasum -a 256 Gcodeguard-macOS-arm64.zip
