@@ -8,6 +8,8 @@ gcodeguard runs a G-code preflight check on your computer before you send a file
 
 It is one binary under 0.5 MB with no dependencies, for macOS, Linux (including Raspberry Pi) and Windows, and it is also a stdio MCP server. It reads a file or stdin and prints a report. It never connects to a printer and never changes the file. A 17.1 MB, 584,421-line print was checked in 0.24 s using 2.1 MB of memory (Apple M4 Max, macOS 27.3).
 
+On a Mac, [GCodeGuard for Mac](#gcodeguard-for-mac) runs the same checks in a window, on many files at once.
+
 ## Try it
 
 <details>
@@ -87,6 +89,22 @@ The other two examples:
 | `gcodeguard check mixed-extruder-mode.gcode --firmware klipper --bed 220,220,250` | exit 0: the same finding as a note, because on Klipper the amount is known (3 mm) |
 
 Not using Homebrew? The examples are in the `examples/` folder of each release archive and of this repository.
+
+## GCodeGuard for Mac
+
+GCodeGuard for Mac checks up to 64 G-code files against the printers you select. Each finding comes with its line numbers, and you can save the results as a text or JSON report. The app is free and works offline. Three sample files with deliberate problems are included.
+
+[Download GCodeGuard for Mac 0.1.2](https://github.com/raydeoliveira/gcodeguard/releases/download/v0.1.1/Gcodeguard-macOS-arm64.zip) (1.1 MB). It needs an Apple Silicon Mac with macOS 14 or later. The interface comes in English, Spanish, Brazilian Portuguese, French, Japanese, Simplified Chinese and Arabic.
+
+If a file sets `M83` before `G90`, Marlin 2 goes back to absolute extrusion and can feed too little plastic. The app marks such files for review. Version 0.1.1 of the command-line tool prints the same finding as a note and lets the file pass. A pass can't guarantee a safe print, so keep the printer's own protections on.
+
+macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `f855568464a97db5eb55bf857f7e456f530bee55706f989a9efa4513c20f228b`.
+
+```sh
+shasum -a 256 Gcodeguard-macOS-arm64.zip
+```
+
+Open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
 
 ## What it checks, and what it does not
 
