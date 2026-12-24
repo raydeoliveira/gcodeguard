@@ -1,5 +1,9 @@
 # Changelog
 
+## GCodeGuard for Mac 0.1.2 (2026-12-23)
+
+The first public build of the app. It checks up to 64 files against several printers at once and saves a report.
+
 ## 0.1.1 (2026-12-19)
 
 - The simulator recognises Creality K2, K2 Pro and Ender-3 V3 Plus in slicer comments and accepts
